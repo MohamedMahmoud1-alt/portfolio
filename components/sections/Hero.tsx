@@ -70,7 +70,7 @@ export function Hero() {
             <div className="hero__orbit" aria-hidden="true" />
             <figure className="hero__figure">
               <img
-                src="/images/portrait-cutout.webp"
+                src="/images/portrait.webp"
                 alt="Mohamed Salem"
                 width={690}
                 height={792}
