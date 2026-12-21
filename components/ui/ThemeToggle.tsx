@@ -1,52 +1,38 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { Sun, Moon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { MoonIcon, SunIcon } from "@/components/ui/icons";
 
-type Theme = "dark" | "light";
+type Theme = "light" | "dark";
 
-const listeners = new Set<() => void>();
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>("light");
 
-function subscribe(callback: () => void) {
-  listeners.add(callback);
-  return () => listeners.delete(callback);
-}
+  useEffect(() => {
+    const current = document.documentElement.getAttribute("data-theme");
+    setTheme(current === "dark" ? "dark" : "light");
+  }, []);
 
-function getSnapshot(): Theme {
-  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-}
-
-// Static export has no server-rendered <html data-theme>, so this initial
-// guess can differ from the client's real theme — resolved on hydration
-// via useSyncExternalStore, same mechanism used for the live toggle below.
-function getServerSnapshot(): Theme {
-  return "dark";
-}
-
-function setTheme(next: Theme) {
-  document.documentElement.setAttribute("data-theme", next);
-  try {
-    localStorage.setItem("theme", next);
-  } catch {
-    // localStorage unavailable (private browsing, etc.) — theme just won't persist.
+  function toggle() {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* storage can be blocked; the attribute still applies for this visit */
+    }
+    setTheme(next);
   }
-  listeners.forEach((l) => l());
-}
-
-export function ThemeToggle({ className }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      type="button"
+      className="icon-btn"
+      onClick={toggle}
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]",
-        className
-      )}
+      title={theme === "dark" ? "Light" : "Dark"}
     >
-      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+      {theme === "dark" ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
     </button>
   );
 }
