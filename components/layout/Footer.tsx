@@ -1,51 +1,83 @@
-import { GithubMark, LinkedinMark } from "@/components/ui/BrandIcons";
 import { site } from "@/data/site";
 import { socials } from "@/data/socials";
+import { GithubIcon, LinkedinIcon, KaggleIcon } from "@/components/ui/icons";
+
+const sectionLinks = [
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#journey", label: "Journey" },
+  { href: "#proof", label: "Certificates" },
+  { href: "#contact", label: "Contact" },
+];
+
+function SocialIcon({ icon }: { icon: string }) {
+  if (icon === "github") return <GithubIcon />;
+  if (icon === "linkedin") return <LinkedinIcon />;
+  return <KaggleIcon />;
+}
 
 export function Footer() {
-  const github = socials.find((s) => s.icon === "github");
-  const linkedin = socials.find((s) => s.icon === "linkedin");
-
   return (
-    <footer className="border-t border-[var(--color-border)] py-10">
-      <div className="section-shell flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
-        <div>
-          <p className="font-[family-name:var(--font-display)] text-sm font-semibold text-[var(--color-text)]">
-            {site.name}
-          </p>
-          <p className="mt-1 text-xs text-[var(--color-text-faint)]">
-            &copy; {new Date().getFullYear()} · Built with Next.js, TypeScript &amp; Tailwind CSS
-          </p>
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer__grid">
+          <div>
+            <div className="footer__brand">
+              Mohamed <em>Salem</em>
+            </div>
+            <p className="footer__tagline">
+              Computer vision and applied machine learning, built to be measured.
+            </p>
+          </div>
+
+          <div className="footer__col">
+            <h3>Sections</h3>
+            {sectionLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="footer__col">
+            <h3>Elsewhere</h3>
+            {socials
+              .filter((social) => social.icon !== "mail" && social.icon !== "phone")
+              .map((social) => (
+                <a
+                  key={social.url}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="footer__social"
+                >
+                  <SocialIcon icon={social.icon} />
+                  {social.label}
+                </a>
+              ))}
+          </div>
+
+          <div className="footer__col">
+            <h3>Contact</h3>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
+            <a href="/cv/Mohamed_Mahmoud_Salem_CV.pdf" target="_blank" rel="noreferrer">
+              CV (PDF)
+            </a>
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          {github && (
-            <a
-              href={github.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-primary)]"
-            >
-              <GithubMark size={18} />
-            </a>
-          )}
-          {linkedin && (
-            <a
-              href={linkedin.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="text-[var(--color-text-faint)] transition-colors hover:text-[var(--color-primary)]"
-            >
-              <LinkedinMark size={18} />
-            </a>
-          )}
-          <a
-            href="#top"
-            className="ml-2 rounded-full border border-[var(--color-border)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-          >
-            Back to top
-          </a>
+      </div>
+
+      <span className="footer__wordmark" aria-hidden="true">
+        MOHAMED SALEM
+      </span>
+
+      <div className="wrap">
+        <div className="footer__bottom">
+          <span>
+            © {new Date().getFullYear()} {site.name} · Ismailia, Egypt
+          </span>
+          <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>
