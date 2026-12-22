@@ -1,50 +1,79 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
-  className?: string;
+  /** Stagger in milliseconds. */
   delay?: number;
-  y?: number;
+  className?: string;
 };
 
-export function Reveal({ children, className, delay = 0, y = 16 }: RevealProps) {
+/**
+ * Fades and lifts its children in once they enter the viewport. Falls back to
+ * fully visible when IntersectionObserver is unavailable or the visitor asks
+ * for reduced motion (handled in CSS as well).
+ */
+export function Reveal({ children, delay = 0, className }: RevealProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setShown(true);
+            observer.disconnect();
+          }
+        });
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      ref={ref}
+      className={`reveal${shown ? " is-in" : ""}${className ? ` ${className}` : ""}`}
+      style={{ ["--d" as string]: `${delay}ms` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-// A plain, non-animated grouping wrapper. Each RevealItem inside animates
-// itself independently (see below) — this matters because items that get
-// added to the DOM after the initial render (a "show more" toggle, a
-// filter switching which cards are mounted) must each detect their own
-// viewport visibility rather than relying on inherited state from a
-// parent that already finished animating, which is what caused cards to
-// get stuck invisible-but-clickable after filtering/expanding.
-export function RevealGroup({ children, className }: { children: ReactNode; className?: string }) {
+/**
+ * Kept for the pre-rebuild sections that still import them: a plain wrapper
+ * and a per-item reveal. New sections use `Reveal` directly.
+ */
+export function RevealGroup({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return <div className={className}>{children}</div>;
 }
 
-export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+export function RevealItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <Reveal className={className}>{children}</Reveal>;
 }
