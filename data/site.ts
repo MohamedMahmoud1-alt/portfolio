@@ -1,3 +1,6 @@
+// One line to change. Aligned to his CV PDF (Fourth-year, GPA 3.2/4.0).
+const YEAR_OF_STUDY = "fourth-year" as const;
+
 export const site = {
   name: "Mohamed Mahmoud Salem",
   legalName: "Mohamed Mahmoud Mohamed Salem",
@@ -16,14 +19,14 @@ export const site = {
      Two open facts. Each is one line to change; nothing else reads
      the wording, so editing here is enough.
      ---------------------------------------------------------------
-     1. yearOfStudy — his previous site said "fourth-year"; his own
-        onboarding answer was level three. The hero deliberately states
-        neither, and this value only appears in the About facts list.
+     1. yearOfStudy — fourth-year, from his CV PDF
+        (mohamedsalem.vercel.app/cv). It appears in the About facts list.
+        Change YEAR_OF_STUDY at the top of this file, not here.
      2. positioning — "internships" is what the site said before the
         rebuild. Set to "freelance" to switch the hero status line and
         the primary call to action to freelance work.
      --------------------------------------------------------------- */
-  yearOfStudy: "third-year" as "second-year" | "third-year" | "fourth-year",
+  yearOfStudy: YEAR_OF_STUDY,
   positioning: "internships" as "internships" | "freelance",
 
   heroRole: "AI engineering student × computer vision & applied ML",
@@ -47,9 +50,9 @@ export const site = {
     { k: "Location", v: "Ismailia, Egypt" },
     {
       k: "Studying",
-      v: "B.Eng. Artificial Intelligence, New Ismailia National University (Nov 2023 – Jul 2028)",
+      v: `B.Eng. Artificial Intelligence, New Ismailia National University (Nov 2023 – Jul 2028) · ${YEAR_OF_STUDY}`,
     },
-    { k: "GPA", v: "3.15 / 4.0" },
+    { k: "GPA", v: "3.2 / 4.0" },
     { k: "Languages", v: "Arabic (native) · English (professional)" },
     {
       k: "Currently",
