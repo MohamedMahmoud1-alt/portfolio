@@ -67,5 +67,5 @@ export const quickStats = [
   { value: "12", label: "Applied ML / DL / NLP projects built" },
   { value: "2nd", label: "Place — IEEE SCU AI Competition" },
   { value: "15", label: "Completed certifications" },
-  { value: "3.15", label: "GPA / 4.0 — B.Eng. AI Engineering" },
+  { value: "3.2", label: "GPA / 4.0 — B.Eng. AI Engineering" },
 ];
