@@ -3,5 +3,5 @@ export const education = {
   institution: "New Ismailia National University",
   location: "Ismailia, Egypt",
   duration: "Nov 2023 – Jul 2028",
-  gpa: "3.15 / 4.0",
+  gpa: "3.2 / 4.0",
 };
