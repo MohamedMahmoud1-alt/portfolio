@@ -120,7 +120,7 @@ export const journey: JourneyEntry[] = [
     year: "2023",
     period: "Nov 2023 – Jul 2028",
     title: "B.Eng. — Artificial Intelligence",
-    org: "New Ismailia National University · Ismailia, Egypt · GPA 3.15 / 4.0",
+    org: "New Ismailia National University · Ismailia, Egypt · GPA 3.2 / 4.0",
     tag: "Education",
     bullets: [
       "Electrical and Electronics Engineering programme with an artificial-intelligence track.",
