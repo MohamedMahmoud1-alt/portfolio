@@ -29,7 +29,7 @@ export function Navbar() {
   return (
     <header className={`nav is-pill${scrolled ? " is-squeezed" : ""}`}>
       <a href="#top" className="nav__brand" aria-label={`${site.name} — back to top`}>
-        <Monogram height={24} />
+        <Monogram height={24} id="nav" />
         <span>
           Mohamed <em>Salem</em>
         </span>
