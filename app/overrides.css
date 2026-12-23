@@ -166,3 +166,99 @@
     grid-row: 1;
   }
 }
+
+/* ------------------------------------------------------------------
+   Queue: wordmark, pills, list alignment, lighter reveals
+------------------------------------------------------------------- */
+
+/* Motion, matched to the reference rather than tuned in isolation. In the
+   reference the page mostly moves with the scroll: content is already there
+   and a few things track it. Nothing pops in with a long lift. So the reveal
+   is a settle of 8px over half a second, and no item waits more than 70ms
+   behind the one before it, however large a delay it was given. */
+.reveal {
+  transform: translateY(8px);
+  transition: opacity 0.5s var(--out), transform 0.5s var(--out);
+  transition-delay: min(var(--d, 0ms), 70ms);
+}
+
+/* The hero is above the fold, so it enters on load with CSS only: no observer,
+   no way for it to be left invisible. */
+.hero__foot {
+  animation: foot-in 0.7s var(--out) 0.18s both;
+}
+
+@keyframes foot-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__foot {
+    animation: none;
+  }
+}
+
+/* The footer wordmark was at 0.07 opacity, which reads as a printing error
+   rather than a mark. It sits at 0.10 now. */
+.footer__wordmark {
+  opacity: 0.1;
+  letter-spacing: -0.055em;
+  margin-bottom: -0.14em;
+}
+
+/* Contact rows as pills: the same information, but each one is a target you
+   can see rather than a line in a table. */
+.contact__row {
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 0.7em 1.15em;
+  margin-bottom: 8px;
+  background: var(--tile);
+  transition: color 0.25s var(--out), transform 0.3s var(--out), border-color 0.25s var(--out);
+}
+
+.contact__row:hover {
+  border-color: var(--hair-2);
+  padding-left: 1.15em;
+  transform: translateX(4px);
+}
+
+.contact__rows {
+  border-top: 0;
+  margin-top: clamp(20px, 3vh, 32px);
+}
+
+/* The two lists share one column grid so the meta columns line up between
+   them: certificates and the more-work rows used different ratios. */
+.cert {
+  grid-template-columns: 2.6rem minmax(0, 1.5fr) minmax(0, 1fr) auto;
+}
+
+@media (max-width: 768px) {
+  .contact__row {
+    padding: 0.75em 1em;
+    font-size: 0.9rem;
+  }
+
+  .contact__row span:last-child {
+    font-size: 0.82rem;
+  }
+
+  .footer__wordmark {
+    font-size: clamp(2.6rem, 13vw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none;
+    transition: none;
+  }
+}
