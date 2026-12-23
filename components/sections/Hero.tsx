@@ -14,6 +14,10 @@ function SocialIcon({ icon }: { icon: string }) {
   return <KaggleIcon />;
 }
 
+/* Composition follows the reference: full viewport, the name split either side
+   of a square portrait, the portrait's bottom edge faded into the page, a
+   circle outline behind it, the role and bio bottom-left, the accent call to
+   action and the link grid bottom-right. */
 export function Hero() {
   return (
     <section className="hero" id="top">
@@ -22,72 +26,68 @@ export function Hero() {
       <div className="wrap">
         <p className="hero__status">{availability}</p>
 
-        <h1 className="hero__name">
-          <span className="hero__word" style={{ ["--i" as string]: 0 }}>
-            Mohamed
-          </span>
-          <span className="hero__word hero__word--serif" style={{ ["--i" as string]: 1 }}>
-            Salem
-          </span>
-        </h1>
+        <div className="hero__stage">
+          <div className="hero__orbit" aria-hidden="true" />
 
-        <div className="hero__body">
+          <h1 className="hero__name">
+            <span className="hero__word hero__word--l" style={{ ["--i" as string]: 0 }}>
+              Mohamed
+            </span>
+            <span
+              className="hero__word hero__word--r hero__word--serif"
+              style={{ ["--i" as string]: 1 }}
+            >
+              Salem
+            </span>
+          </h1>
+
+          <figure className="hero__figure">
+            <img
+              src="/images/profile-hero.jpg"
+              alt="Mohamed Salem"
+              width={900}
+              height={1125}
+              fetchPriority="high"
+            />
+          </figure>
+        </div>
+
+        <div className="hero__foot">
           <div className="hero__lead">
             <p className="hero__role">{site.heroRole}</p>
             <p className="hero__bio">{site.heroBio}</p>
-
-            <div className="hero__cta">
-              <a href="#work" className="btn btn--primary">
-                See the work
-                <span className="btn__arrow">
-                  <ArrowDown />
-                </span>
-              </a>
-
-              <div className="hero__links">
-                {socials
-                  .filter((social) => social.icon !== "mail" && social.icon !== "phone")
-                  .map((social) => (
-                    <a
-                      key={social.url}
-                      href={social.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      <SocialIcon icon={social.icon} />
-                      {social.label}
-                    </a>
-                  ))}
-                <a href="/cv/Mohamed_Mahmoud_Salem_CV.pdf" target="_blank" rel="noreferrer">
-                  <DownloadIcon />
-                  CV (PDF)
-                </a>
-              </div>
-            </div>
           </div>
 
           <div className="hero__aside">
-            <div className="hero__orbit" aria-hidden="true" />
-            <figure className="hero__figure">
-              <img
-                src="/images/portrait-v2.webp"
-                alt="Mohamed Salem"
-                width={690}
-                height={792}
-                fetchPriority="high"
-              />
-            </figure>
+            <a href="#work" className="btn btn--primary btn--accent hero__cta">
+              Explore the work
+              <span className="btn__arrow">
+                <ArrowDown />
+              </span>
+            </a>
+
+            <div className="hero__grid">
+              <a href="/cv/Mohamed_Mahmoud_Salem_CV.pdf" target="_blank" rel="noreferrer">
+                <DownloadIcon />
+                Download CV
+              </a>
+              {socials
+                .filter((social) => social.icon !== "mail" && social.icon !== "phone")
+                .map((social) => (
+                  <a
+                    key={social.url}
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <SocialIcon icon={social.icon} />
+                    {social.label}
+                  </a>
+                ))}
+              <a href="#contact">Get in touch</a>
+            </div>
           </div>
         </div>
-
-        <ul className="proof">
-          {site.proof.map((item) => (
-            <li key={item.label} className="proof__item">
-              <span className="proof__value">{item.value}</span>
-              <span className="proof__label">{item.label}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
