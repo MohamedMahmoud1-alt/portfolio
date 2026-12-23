@@ -2115,3 +2115,21 @@ body { font-size: 1rem; }
     margin-top: 18px;
   }
 }
+
+@media (max-width: 1080px) {
+  /* The menu sheet sits over the hero, so it has to be fully opaque. */
+  .nav__sheet {
+    background: var(--bg);
+    backdrop-filter: none;
+    border-color: var(--hair-2);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.16);
+    padding: 12px;
+    max-height: calc(100svh - var(--nav-h) - 40px);
+    overflow-y: auto;
+  }
+
+  .nav__sheet a {
+    font-size: 1.02rem;
+    padding: 0.8em 0.9em;
+  }
+}
