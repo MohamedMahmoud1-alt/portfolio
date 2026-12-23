@@ -1590,6 +1590,7 @@ img {
   --lead-hero: 1;
   --nav-inset: 50px;
   --nav-squeeze: 66px;
+  --photo-tone: rgba(240, 236, 228, 0.34);
 }
 
 html[data-theme="dark"] {
@@ -1598,6 +1599,7 @@ html[data-theme="dark"] {
   --signal-ink: #ff9466;
   --signal-soft: rgba(255, 122, 69, 0.18);
   --violet-rgb: 255 122 69;
+  --photo-tone: rgba(11, 11, 12, 0.46);
 }
 
 /* ---- type scale ---- */
@@ -1767,14 +1769,29 @@ body { font-size: 1rem; }
   pointer-events: none;
 }
 
+.hero__figure {
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0) 99%);
+  mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0) 99%);
+}
+
 .hero__figure img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 16%;
   display: block;
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0) 99%);
-  mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0) 99%);
+  filter: saturate(0.94) brightness(0.98);
+}
+
+/* The studio backdrop is near-white; toning it towards the surface stops the
+   photo reading as a pasted rectangle, in both themes. */
+.hero__figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--photo-tone);
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .hero__foot {
