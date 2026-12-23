@@ -5,18 +5,20 @@ export function Journey() {
   return (
     <section className="section section--tint-2" id="journey">
       <div className="wrap">
-        <div className="section__head">
-          <div>
-            <span className="eyebrow">Journey</span>
-            <h2 className="section__title">
-              Training, <em>roles</em>, results
-            </h2>
+        <Reveal>
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Journey</span>
+              <h2 className="section__title">
+                Training, <em>roles</em>, results
+              </h2>
+            </div>
+            <p className="section__intro">
+              Everything below is dated and, where the programme issued one, scored. Degree,
+              training programmes, leadership and competition results in one line of time.
+            </p>
           </div>
-          <p className="section__intro">
-            Everything below is dated and, where the programme issued one, scored. Degree,
-            training programmes, leadership and competition results in one line of time.
-          </p>
-        </div>
+        </Reveal>
 
         <div className="journey">
           {journey.map((entry, index) => (
