@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { primaryCtaLabel, site } from "@/data/site";
+import { Monogram } from "@/components/ui/Monogram";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ArrowUpRight, CloseIcon, MenuIcon } from "@/components/ui/icons";
 
@@ -13,27 +14,6 @@ const links = [
   { href: "#awards", label: "Certificates", n: "05" },
   { href: "#contact", label: "Contact", n: "06" },
 ];
-
-/* MS monogram, drawn as a path so it reads as a wordmark rather than type,
-   in the same 600 x 265.2 box and at the same 41 x 18 placement as the
-   reference's mark. */
-function Monogram() {
-  return (
-    <svg className="ak" viewBox="0 0 600 265.2" aria-hidden="true" focusable="false">
-      <path
-        fill="currentColor"
-        d="M8 265 8 28 64 28 126 152 188 28 244 28 244 265 200 265 200 118 126 244 52 118 52 265Z"
-      />
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="46"
-        strokeLinecap="round"
-        d="M572 74C548 34 470 26 408 34 336 43 318 92 358 116 392 136 470 132 512 152 566 178 556 232 494 250 438 266 356 258 322 224"
-      />
-    </svg>
-  );
-}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -49,7 +29,7 @@ export function Navbar() {
   return (
     <header className={`nav is-pill${scrolled ? " is-squeezed" : ""}`}>
       <a href="#top" className="nav__brand" aria-label={`${site.name} — back to top`}>
-        <Monogram />
+        <Monogram height={24} />
         <span>
           Mohamed <em>Salem</em>
         </span>
