@@ -2157,3 +2157,55 @@ body { font-size: 1rem; }
   -webkit-mask-image: none;
   mask-image: none;
 }
+
+
+/* ---- laptop band: keep the whole composition in one screen ----
+   Between the phone layout and the desktop split the hero is a single
+   column, so the portrait gives way to the copy instead of pushing the
+   role line, the bio and the call to action below the fold: it is capped
+   by viewport height, and the foot goes two-column the way the desktop
+   hero's does. Phones keep the layout they already had. */
+@media (min-width: 769px) and (max-width: 1080px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 20px);
+    padding-bottom: 24px;
+  }
+
+  .hero__stage {
+    margin-top: 4px;
+  }
+
+  .hero__stage .hero__name {
+    font-size: min(11vw, 6.6rem);
+  }
+
+  /* The cutout is 4:5, so a width cap is a height cap: height is at most
+     (100svh - 400px), which is what is left once the nav, the name and the
+     two-column foot have taken their share. */
+  .hero__figure {
+    width: min(92vw, 560px, calc((100svh - 400px) * 0.8));
+    margin-top: 4px;
+  }
+
+  .hero__orbit {
+    width: min(94vw, 580px, calc((100svh - 400px) * 0.83));
+  }
+
+  .hero__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(20px, 4vw, 48px);
+    margin-top: 8px;
+  }
+
+  .hero__lead {
+    max-width: 44ch;
+  }
+
+  .hero__aside {
+    align-items: flex-start;
+    margin-top: 0;
+    flex: 0 0 auto;
+  }
+}
