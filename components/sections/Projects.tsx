@@ -13,18 +13,20 @@ export function Projects() {
   return (
     <section className="section" id="work">
       <div className="wrap">
-        <div className="section__head">
-          <div>
-            <span className="eyebrow">Selected work</span>
-            <h2 className="section__title">
-              Systems that <em>run</em>
-            </h2>
+        <Reveal>
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">Selected work</span>
+              <h2 className="section__title">
+                Systems that <em>run</em>
+              </h2>
+            </div>
+            <p className="section__intro">
+              Four builds with something measured behind them: a live site, a test suite, a
+              benchmark, or a result table. Everything else is listed further down.
+            </p>
           </div>
-          <p className="section__intro">
-            Four builds with something measured behind them: a live site, a test suite, a
-            benchmark, or a result table. Everything else is listed further down.
-          </p>
-        </div>
+        </Reveal>
 
         <ol className="deck">
           {deckProjects.map((project, index) => (
