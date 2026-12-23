@@ -2187,11 +2187,21 @@ body { font-size: 1rem; }
     display: flex;
     flex-wrap: nowrap;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 0.14em;
+    justify-content: center;
+    gap: 0;
     font-size: min(11vw, 6.6rem);
     line-height: 0.92;
     white-space: nowrap;
+  }
+
+  /* One name, not two: a word-space between the words, the pair centred on
+     the portrait instead of one word pinned to each edge of the hero. */
+  .hero__stage .hero__word--l {
+    margin-right: 0.3em;
+  }
+
+  .hero__stage .hero__word--r {
+    margin-left: 0;
   }
 
   /* Anchored to the bottom edge and cropped by it. Its height is whatever
