@@ -2159,48 +2159,96 @@ body { font-size: 1rem; }
 }
 
 
-/* ---- laptop band: keep the whole composition in one screen ----
-   Between the phone layout and the desktop split the hero is a single
-   column, so the portrait gives way to the copy instead of pushing the
-   role line, the bio and the call to action below the fold: it is capped
-   by viewport height, and the foot goes two-column the way the desktop
-   hero's does. Phones keep the layout they already had. */
+/* ---- laptop band: the reference composition ----
+   Between the phone layout and the desktop split the hero is one column,
+   but it keeps the reference's shape: the name across the top, the cutout
+   anchored to the bottom edge of the hero and cropped by it, and the role,
+   bio, CTA and links laid over the lower part of the portrait on a scrim
+   that fades up into the page, so the copy stays legible in both themes.
+   Phones keep the layout they already had. */
 @media (min-width: 769px) and (max-width: 1080px) {
   .hero {
+    position: relative;
     padding-top: calc(var(--nav-h) + 20px);
-    padding-bottom: 12px;
+    padding-bottom: 0;
   }
 
   .hero__stage {
+    display: block;
+    position: static;
     margin-top: 4px;
   }
 
   .hero__stage .hero__name {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.14em;
     font-size: min(11vw, 6.6rem);
+    line-height: 0.92;
+    white-space: nowrap;
   }
 
-  /* The cutout is 4:5, so a width cap is a height cap: height is at most
-     (100svh - 400px), which is what is left once the nav, the name and the
-     two-column foot have taken their share. */
+  /* Anchored to the bottom edge and cropped by it. Its height is whatever
+     is left under the name, so the head never collides with the name and
+     the whole hero stays inside one screen. */
   .hero__figure {
-    width: min(92vw, 560px, calc((100svh - 400px) * 0.8));
-    margin-top: 4px;
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(92vw, 560px, calc((100svh - 216px) * 0.8));
+    margin: 0;
+    z-index: 1;
+  }
+
+  .hero__figure img {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .hero__orbit {
-    width: min(94vw, 580px, calc((100svh - 400px) * 0.83));
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 5%;
+    transform: translateX(-50%);
+    width: min(94vw, 580px, calc((100svh - 216px) * 0.82));
+    z-index: 0;
   }
 
+  /* The foot sits over the portrait's lower part on a scrim that fades up
+     into the page, the way the reference does it. */
   .hero__foot {
+    position: relative;
+    z-index: 3;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: clamp(20px, 4vw, 48px);
-    margin-top: 8px;
+    margin-top: 0;
+    padding: 18px 0 20px;
+  }
+
+  .hero__foot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 100vw;
+    height: calc(100% + 120px);
+    transform: translateX(-50%);
+    background: linear-gradient(to top, var(--bg) 0%, var(--bg) 52%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
   }
 
   .hero__lead {
-    max-width: 44ch;
+    max-width: 40ch;
   }
 
   .hero__aside {
