@@ -5,18 +5,20 @@ export function MoreWork() {
   return (
     <section className="section" id="more-work">
       <div className="wrap">
-        <div className="section__head">
-          <div>
-            <span className="eyebrow">More work</span>
-            <h2 className="section__title">
-              The rest of the <em>bench</em>
-            </h2>
+        <Reveal>
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">More work</span>
+              <h2 className="section__title">
+                The rest of the <em>bench</em>
+              </h2>
+            </div>
+            <p className="section__intro">
+              Coursework and team projects, kept because they show range: medical imaging,
+              multilingual NLP, signal processing, expert systems and classical ML.
+            </p>
           </div>
-          <p className="section__intro">
-            Coursework and team projects, kept because they show range: medical imaging,
-            multilingual NLP, signal processing, expert systems and classical ML.
-          </p>
-        </div>
+        </Reveal>
 
         <div className="workrows">
           {moreProjects.map((project, index) => {
