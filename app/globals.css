@@ -2033,3 +2033,85 @@ body { font-size: 1rem; }
     top: calc(50% + 44px);
   }
 }
+
+/* ---- Responsive: tablet and phone --------------------------------------
+   Below the desktop composition the nav keeps only the mark, the theme
+   toggle and one menu control, and the hero becomes a single column: the
+   name on one line high up, the portrait large beneath it, then the role,
+   bio, call to action and links. No fixed pixel cap on the portrait, so it
+   fills the frame at every width instead of leaving dead space. */
+
+@media (max-width: 1080px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: inline-grid;
+  }
+
+  .nav__cta {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: calc(var(--nav-h) + 28px);
+    padding-bottom: 34px;
+  }
+
+  .hero__stage {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .hero__stage .hero__name {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.14em;
+    font-size: min(12.2vw, 7.4rem);
+    line-height: 0.92;
+    white-space: nowrap;
+  }
+
+  .hero__word--l,
+  .hero__word--r {
+    display: inline;
+    margin: 0;
+  }
+
+  .hero__figure {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(92vw, 560px);
+    margin: 6px auto 0;
+  }
+
+  .hero__orbit {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 24%;
+    transform: translateX(-50%);
+    width: min(94vw, 580px);
+  }
+
+  .hero__foot {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .hero__lead {
+    max-width: none;
+  }
+
+  .hero__aside {
+    align-items: flex-start;
+    margin-top: 18px;
+  }
+}
