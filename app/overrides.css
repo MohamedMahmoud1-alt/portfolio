@@ -22,10 +22,15 @@
 }
 
 @media (max-width: 900px) {
-  /* The dead band above the word: the section carried a 12vh pad on top of the
-     journey's own space. */
+  /* The dead band above the word was mostly the journey's own 126px bottom pad
+     plus the finale's 108px top pad. Both come down so the word follows the
+     last card instead of sitting across a black field. */
+  #journey {
+    padding-bottom: 44px;
+  }
+
   .finale {
-    padding-block: clamp(34px, 6vh, 64px);
+    padding-block: 34px clamp(34px, 6vh, 64px);
   }
 
   .finale__inner {
