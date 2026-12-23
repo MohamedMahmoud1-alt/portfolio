@@ -2168,7 +2168,7 @@ body { font-size: 1rem; }
 @media (min-width: 769px) and (max-width: 1080px) {
   .hero {
     padding-top: calc(var(--nav-h) + 20px);
-    padding-bottom: 24px;
+    padding-bottom: 12px;
   }
 
   .hero__stage {
