@@ -1,6 +1,7 @@
 import { site } from "@/data/site";
 import { socials } from "@/data/socials";
 import { GithubIcon, LinkedinIcon, KaggleIcon } from "@/components/ui/icons";
+import { Reveal } from "@/components/ui/Reveal";
 
 const sectionLinks = [
   { href: "#work", label: "Work" },
@@ -20,6 +21,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
+        <Reveal>
         <div className="footer__grid">
           <div>
             <div className="footer__brand">
@@ -66,11 +68,14 @@ export function Footer() {
             </a>
           </div>
         </div>
+        </Reveal>
       </div>
 
-      <span className="footer__wordmark" aria-hidden="true">
-        MOHAMED SALEM
-      </span>
+      <Reveal>
+        <span className="footer__wordmark" aria-hidden="true">
+          MOHAMED SALEM
+        </span>
+      </Reveal>
 
       <div className="wrap">
         <div className="footer__bottom">
