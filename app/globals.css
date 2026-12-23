@@ -2655,3 +2655,146 @@ body { font-size: 1rem; }
     font-size: clamp(3.4rem, 16vw, 6rem);
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Quality pass: motion, colour, tap targets, the phone journey
+------------------------------------------------------------------- */
+
+/* Motion. The reveal used to travel 22px over 0.9s, which reads as heavy on a
+   phone; shorter travel and a shorter throw keeps it a settle, not a slide.
+   Every animated property here is transform or opacity, and everything shares
+   the one easing family (--out), so nothing has its own idea of timing. */
+.reveal {
+  transform: translateY(14px);
+  transition: opacity 0.62s var(--out), transform 0.62s var(--out);
+}
+
+/* Row hovers move the row with a transform instead of changing its padding:
+   same feel, no layout on every frame. */
+.workrow,
+.contact__row {
+  transition: color 0.28s var(--out), transform 0.34s var(--out);
+}
+
+.workrow:hover {
+  padding-left: 0;
+  transform: translateX(0.55em);
+}
+
+.contact__row:hover {
+  padding-left: 0;
+  transform: translateX(0.35em);
+}
+
+/* The accordion panel is the one place a panel has to change size; keep its
+   throw short so it feels like a snap rather than a slide. */
+.svc__panel {
+  transition: grid-template-rows 0.42s var(--out);
+}
+
+/* Colour in normal use: selecting text picks up the accent. */
+::selection {
+  background: var(--signal);
+  color: #fff;
+}
+
+/* Colour on state: the open service row is marked with the accent edge and a
+   tinted ground, and the year on the journey reads in the accent. */
+.svc__row.is-open {
+  background: var(--bg-3);
+  box-shadow: inset 2px 0 0 var(--signal);
+}
+
+.jgroup__year {
+  color: var(--signal-ink);
+}
+
+.cert:hover .cert__num {
+  color: var(--signal-ink);
+}
+
+/* Whole-card tap targets. On a phone the small text link inside a project
+   card is a 25px target; the card itself should be the target. The first
+   link stretches over the card, the second stays its own target above it. */
+.card {
+  transition: box-shadow 0.4s var(--out);
+}
+
+.card__links a {
+  position: relative;
+  z-index: 3;
+}
+
+.card__links a:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.card:hover {
+  box-shadow: inset 0 0 0 1px rgb(var(--tone-rgb) / 0.42), 0 -18px 50px -30px rgba(0, 0, 0, 0.45);
+}
+
+/* Same for the more-work rows: the row is the target, not only its title. */
+.workrow {
+  position: relative;
+}
+
+.workrow a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The first-load screen: the mark settles in, holds, then the screen lifts
+   away. The old version only faded out, so it read as a picture. */
+.splash .monogram {
+  animation: splash-mark 0.66s var(--out) both;
+}
+
+@keyframes splash-mark {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.splash {
+  animation: splash-out 0.62s cubic-bezier(0.4, 0, 0.2, 1) 1.02s forwards;
+}
+
+@keyframes splash-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+  }
+}
+
+/* Phone: the journey entries get the full width instead of a 6rem column and
+   a squeezed bullet column, and the year lives once per group above them. */
+@media (width <= 768px) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .entry__bullets {
+    grid-column: 1;
+    margin-top: 4px;
+  }
+
+  .entry__year {
+    display: none;
+  }
+}
