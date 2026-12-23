@@ -1959,7 +1959,8 @@ body { font-size: 1rem; }
 .svc__panel-inner {
   display: grid;
   grid-template-columns: 64px minmax(180px, 0.9fr) minmax(0, 1.4fr);
-  gap: clamp(16px, 3vw, 48px);
+  column-gap: clamp(16px, 3vw, 48px);
+  row-gap: 0;
   padding-bottom: clamp(24px, 3.4vh, 40px);
   opacity: 0;
   transition: opacity 0.4s var(--out);
