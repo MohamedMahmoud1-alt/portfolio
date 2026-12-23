@@ -91,7 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             first frame and fades itself out on a timer, so it can never get
             stuck or block a click. */}
         <div className="splash" aria-hidden="true">
-          <Monogram height={150} />
+          <Monogram height={150} id="splash" />
         </div>
         {children}
       </body>
