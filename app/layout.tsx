@@ -75,6 +75,10 @@ const themeInitScript = `
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
+  // Tells the stylesheet that scripting is alive. Sections are only allowed to
+  // start hidden when this class is present, so a visitor with JavaScript off
+  // sees the whole page instead of an empty one.
+  document.documentElement.classList.add('js');
 })();
 `;
 

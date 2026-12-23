@@ -320,3 +320,31 @@
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   No-JS and no-hydration safety
+-------------------------------------------------------------------- */
+
+/* The theme script in <head> adds .js to <html> before the first paint. If it
+   never ran, this browser has no JavaScript at all: nothing here can hide a
+   section, so the page is simply visible. */
+html:not(.js) .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* If JavaScript ran but React never hydrated, the observer and its timer never
+   exist either, so the reveal would hold every section at opacity 0 forever.
+   This is the same failsafe in pure CSS: after 4s the animation fills forwards
+   and the content is there whether or not any script ever woke up. */
+@keyframes reveal-safely {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js .reveal {
+  animation: reveal-safely 1ms linear 4s forwards;
+}
