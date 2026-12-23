@@ -627,6 +627,14 @@ img {
   aspect-ratio: 690 / 792;
 }
 
+/* On short desktop viewports the centred figure reaches up into the eyebrow
+   line, so nudge it down instead of shrinking the approved composition. */
+@media (min-width: 900px) and (max-height: 840px) {
+  .hero__figure {
+    top: calc(50% + 44px);
+  }
+}
+
 .hero__figure img {
   display: block;
   width: 100%;
