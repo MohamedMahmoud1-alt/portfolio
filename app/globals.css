@@ -1602,7 +1602,7 @@ html[data-theme="dark"] {
 
 /* ---- type scale ---- */
 .hero__name {
-  font-size: clamp(3.4rem, 10.31vw, 9.28rem);
+  font-size: clamp(3rem, 8.05vw, 7.25rem);
   line-height: 1;
   letter-spacing: var(--track-hero);
   font-weight: 600;
@@ -1709,6 +1709,8 @@ body { font-size: 1rem; }
 .hero__status {
   align-self: center;
   text-align: center;
+  position: relative;
+  z-index: 3;
 }
 
 .hero__stage {
@@ -1716,8 +1718,8 @@ body { font-size: 1rem; }
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  min-height: clamp(300px, 46vh, 520px);
-  margin-block: clamp(8px, 2vh, 24px);
+  min-height: clamp(300px, 44vh, 500px);
+  margin-block: clamp(36px, 5vh, 56px) clamp(8px, 2vh, 24px);
 }
 
 .hero__stage .hero__name {
@@ -1733,18 +1735,18 @@ body { font-size: 1rem; }
 }
 
 .hero__word--l {
-  margin-right: -2.6vw;
+  margin-right: -1.4vw;
 }
 
 .hero__word--r {
-  margin-left: -2.6vw;
+  margin-left: -1.4vw;
 }
 
 .hero__orbit {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(58vw, 830px);
+  width: min(50vw, 720px);
   aspect-ratio: 1;
   border: 1px solid var(--hair);
   border-radius: 50%;
@@ -1758,7 +1760,7 @@ body { font-size: 1rem; }
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(42.4vw, 611px);
+  width: min(36vw, 520px);
   aspect-ratio: 1 / 1;
   margin: 0;
   z-index: 2;
