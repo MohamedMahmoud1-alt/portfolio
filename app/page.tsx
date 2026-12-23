@@ -11,6 +11,7 @@ import { MoreWork } from "@/components/sections/MoreWork";
 import { Contact } from "@/components/sections/Contact";
 import { site } from "@/data/site";
 import { education } from "@/data/education";
+import { Reveal } from "@/components/ui/Reveal";
 
 /* Services block, reshaped from the reference's "From idea to launch".
    The content is his: the four things he has actually shipped, taken from
@@ -83,18 +84,20 @@ export default function Home() {
 
         <section className="section" id="services">
           <div className="wrap">
-            <div className="section__head">
-              <div>
-                <span className="eyebrow">What I do</span>
-                <h2 className="section__title">
-                  From data to a <em>deployed system</em>
-                </h2>
+            <Reveal>
+              <div className="section__head">
+                <div>
+                  <span className="eyebrow">What I do</span>
+                  <h2 className="section__title">
+                    From data to a <em>deployed system</em>
+                  </h2>
+                </div>
+                <p className="section__intro">
+                  Four things I have actually shipped, in coursework, training and my own
+                  projects. Each one ends in a number I can point at.
+                </p>
               </div>
-              <p className="section__intro">
-                Four things I have actually shipped, in coursework, training and my own
-                projects. Each one ends in a number I can point at.
-              </p>
-            </div>
+            </Reveal>
 
             <div className="services__list">
               {services.map((service) => (
@@ -147,18 +150,20 @@ export default function Home() {
 
         <section className="section section--tint" id="awards">
           <div className="wrap">
-            <div className="section__head">
-              <div>
-                <span className="eyebrow">Verified learning</span>
-                <h2 className="section__title">
-                  Certificates &amp; <em>research</em>
-                </h2>
+            <Reveal>
+              <div className="section__head">
+                <div>
+                  <span className="eyebrow">Verified learning</span>
+                  <h2 className="section__title">
+                    Certificates &amp; <em>research</em>
+                  </h2>
+                </div>
+                <p className="section__intro">
+                  Scans of every certificate are in the CV; this is the list with issuers and
+                  dates. The paper is co-authored and still under review.
+                </p>
               </div>
-              <p className="section__intro">
-                Scans of every certificate are in the CV; this is the list with issuers and
-                dates. The paper is co-authored and still under review.
-              </p>
-            </div>
+            </Reveal>
 
             <Research />
             <Certifications />
