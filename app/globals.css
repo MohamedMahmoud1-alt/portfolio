@@ -913,7 +913,7 @@ img {
 ------------------------------------------------------------------- */
 .marquee {
   overflow: hidden;
-  padding-block: clamp(48px, 9vh, 96px);
+  padding-block: clamp(40px, 7vh, 76px);
   border-top: 1px solid var(--hair);
   background: var(--bg);
 }
@@ -965,6 +965,10 @@ img {
   background: var(--signal);
   align-self: center;
   margin-inline: 0.1em;
+}
+
+.marquee__dot--teal {
+  background: rgb(var(--teal-rgb));
 }
 
 @keyframes slide {
