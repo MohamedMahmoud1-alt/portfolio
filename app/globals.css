@@ -2135,11 +2135,13 @@ body { font-size: 1rem; }
 }
 
 
-/* ---- portrait: fully transparent, no fill, no shadow, one mask layer ----
+/* ---- portrait: fully transparent, no fill, no shadow ----
    The cutout carries its own alpha, so nothing may sit behind it: no
    background, no box-shadow, no filter. The bottom fade lives on the image
-   itself so there is a single masked layer instead of a masked parent with a
-   filtered child, which some browsers composite with a visible plate. */
+   itself; the left and right edges fade on the figure, so the shoulders
+   dissolve into the page instead of ending on a straight vertical cut where
+   the image is cropped. Two layers, each a single mask, instead of one
+   element with several masks composited, which some browsers mis-render. */
 .hero__figure,
 .hero__figure img {
   background: transparent;
@@ -2154,8 +2156,8 @@ body { font-size: 1rem; }
 }
 
 .hero__figure {
-  -webkit-mask-image: none;
-  mask-image: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 8.5%, #000 91.5%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 8.5%, #000 91.5%, rgba(0, 0, 0, 0) 100%);
 }
 
 
