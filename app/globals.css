@@ -2269,3 +2269,51 @@ body { font-size: 1rem; }
     flex: 0 0 auto;
   }
 }
+
+
+/* ---- monogram: the mark in the nav and on the first-load screen ---- */
+.monogram {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.nav__brand .monogram {
+  color: var(--ink);
+}
+
+/* First-load screen: the mark alone on the page colour, then it fades out on
+   a timer. Pointer events pass through from the first frame, so it never
+   blocks the page, and the animation carries its own end state, so it cannot
+   get stuck if scripts fail. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  pointer-events: none;
+  animation: splash-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.85s forwards;
+}
+
+.splash .monogram {
+  color: var(--ink);
+}
+
+@keyframes splash-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    animation-duration: 0.01s;
+    animation-delay: 0.35s;
+  }
+}
