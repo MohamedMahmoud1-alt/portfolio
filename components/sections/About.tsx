@@ -5,14 +5,16 @@ export function About() {
   return (
     <section className="section section--tint" id="about">
       <div className="wrap">
-        <div className="section__head">
-          <div>
-            <span className="eyebrow">About</span>
-            <h2 className="section__title">
-              Built to be <em>measured</em>
-            </h2>
+        <Reveal>
+          <div className="section__head">
+            <div>
+              <span className="eyebrow">About</span>
+              <h2 className="section__title">
+                Built to be <em>measured</em>
+              </h2>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="about">
           <Reveal>
