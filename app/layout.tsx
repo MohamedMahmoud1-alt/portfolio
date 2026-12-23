@@ -4,6 +4,7 @@ import "./globals.css";
 import "./overrides.css";
 import { site } from "@/data/site";
 import { Monogram } from "@/components/ui/Monogram";
+import { ScrollMotion } from "@/components/ui/ScrollMotion";
 
 const sans = Geist({
   subsets: ["latin"],
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
+        <ScrollMotion />
         {/* First-load screen. Pure CSS, no image and no JS: it paints with the
             first frame and fades itself out on a timer, so it can never get
             stuck or block a click. */}
