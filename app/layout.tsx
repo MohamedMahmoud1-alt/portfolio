@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import "./overrides.css";
 import { site } from "@/data/site";
 import { Monogram } from "@/components/ui/Monogram";
 
@@ -91,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             first frame and fades itself out on a timer, so it can never get
             stuck or block a click. */}
         <div className="splash" aria-hidden="true">
-          <Monogram height={150} id="splash" />
+          <Monogram height={150} />
         </div>
         {children}
       </body>
