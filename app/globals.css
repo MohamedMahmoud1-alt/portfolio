@@ -2032,9 +2032,14 @@ body { font-size: 1rem; }
   gap: clamp(14px, 1.6vw, 22px);
 }
 
+.bgrid > .reveal {
+  display: flex;
+}
+
 .bcard {
   position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 0.6em;
   min-height: clamp(200px, 22vw, 260px);
@@ -2094,7 +2099,7 @@ body { font-size: 1rem; }
   text-transform: uppercase;
   line-height: 1.5;
   color: var(--ink-3);
-  max-width: 34ch;
+  max-width: 42ch;
 }
 
 .bcard__go {
