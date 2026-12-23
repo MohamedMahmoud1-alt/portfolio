@@ -13,6 +13,7 @@ import { site } from "@/data/site";
 import { education } from "@/data/education";
 import { Reveal } from "@/components/ui/Reveal";
 import { Services } from "@/components/sections/Services";
+import { Builder } from "@/components/sections/Builder";
 
 
 export default function Home() {
@@ -52,6 +53,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <About />
+        <Builder />
         <Marquee />
 
         <Services />
