@@ -2798,3 +2798,78 @@ body { font-size: 1rem; }
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Phone: the list rows that had four columns in 358px
+------------------------------------------------------------------- */
+
+/* Anchors land under the sticky bar otherwise, which reads as a dead tap:
+   the page jumps and the heading you asked for is hidden behind the nav. */
+.section,
+.finale,
+#top {
+  scroll-margin-top: calc(var(--nav-h) + 14px);
+}
+
+@media (width <= 768px) {
+  /* Certificates: number, then title / issuer / date stacked. The four-column
+     version squeezed the title into three lines and pushed the date over it. */
+  .cert {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    row-gap: 3px;
+    align-items: start;
+    padding-block: 1.1em;
+  }
+
+  .cert__num {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cert__title,
+  .cert__issuer,
+  .cert__date {
+    grid-column: 2;
+  }
+
+  .cert__date {
+    color: var(--ink-4);
+  }
+
+  /* More work: title on its own line, category under it, the Live/Repo label
+     stays on the title line at the right. */
+  .workrow {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    row-gap: 4px;
+    align-items: baseline;
+    padding-block: 1.15em;
+  }
+
+  .workrow .num {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .workrow__title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .workrow__cat {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    font-size: 0.78rem;
+  }
+
+  .workrow__go {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  /* The status line is the first thing on the phone hero; keep it on one line. */
+  .hero__status {
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+}
