@@ -40,7 +40,16 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    /* If the observer never fires, the content must not stay invisible: a
+       reveal is decoration, and losing it should cost the animation, not the
+       section. */
+    const safety = window.setTimeout(() => setShown(true), 2600);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(safety);
+    };
   }, []);
 
   return (
