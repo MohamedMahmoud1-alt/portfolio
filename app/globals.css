@@ -629,7 +629,7 @@ img {
 
 /* On short desktop viewports the centred figure reaches up into the eyebrow
    line, so nudge it down instead of shrinking the approved composition. */
-@media (min-width: 900px) and (max-height: 840px) {
+@media (min-width: 1081px) and (max-height: 840px) {
   .hero__figure {
     top: calc(50% + 44px);
   }
@@ -1952,7 +1952,7 @@ body { font-size: 1rem; }
   margin-top: 1.6em;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   :root {
     --nav-inset: 14px;
   }
@@ -2028,7 +2028,7 @@ body { font-size: 1rem; }
 
 /* Short desktop viewports: the centred figure reaches up into the eyebrow
    line, so nudge it down instead of shrinking the approved composition. */
-@media (min-width: 900px) and (max-height: 840px) {
+@media (min-width: 1081px) and (max-height: 840px) {
   .hero .hero__figure {
     top: calc(50% + 44px);
   }
@@ -2055,7 +2055,7 @@ body { font-size: 1rem; }
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .hero {
     min-height: 100svh;
     padding-top: calc(var(--nav-h) + 28px);
@@ -2132,4 +2132,28 @@ body { font-size: 1rem; }
     font-size: 1.02rem;
     padding: 0.8em 0.9em;
   }
+}
+
+
+/* ---- portrait: fully transparent, no fill, no shadow, one mask layer ----
+   The cutout carries its own alpha, so nothing may sit behind it: no
+   background, no box-shadow, no filter. The bottom fade lives on the image
+   itself so there is a single masked layer instead of a masked parent with a
+   filtered child, which some browsers composite with a visible plate. */
+.hero__figure,
+.hero__figure img {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+
+.hero__figure img {
+  filter: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 99%);
+  mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 99%);
+}
+
+.hero__figure {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
