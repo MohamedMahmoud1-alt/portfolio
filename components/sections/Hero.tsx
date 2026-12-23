@@ -43,7 +43,7 @@ export function Hero() {
 
           <figure className="hero__figure">
             <img
-              src="/images/portrait-keyed.webp"
+              src="/images/portrait-keyed-v3.webp"
               alt="Mohamed Salem"
               width={760}
               height={950}
