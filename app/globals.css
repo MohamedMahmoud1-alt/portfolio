@@ -1602,7 +1602,7 @@ html[data-theme="dark"] {
 
 /* ---- type scale ---- */
 .hero__name {
-  font-size: clamp(3rem, 8.05vw, 7.25rem);
+  font-size: clamp(2.9rem, 7vw, 6.3rem);
   line-height: 1;
   letter-spacing: var(--track-hero);
   font-weight: 600;
@@ -1760,7 +1760,7 @@ body { font-size: 1rem; }
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(36vw, 520px);
+  width: min(34vw, 490px);
   aspect-ratio: 1 / 1;
   margin: 0;
   z-index: 2;
