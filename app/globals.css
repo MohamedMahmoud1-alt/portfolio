@@ -1604,7 +1604,7 @@ html[data-theme="dark"] {
 
 /* ---- type scale ---- */
 .hero__name {
-  font-size: clamp(3.2rem, 10.31vw, 9.28rem);
+  font-size: clamp(3rem, 8.2vw, 7.4rem);
   line-height: 1;
   letter-spacing: var(--track-hero);
   font-weight: 600;
@@ -1737,11 +1737,11 @@ body { font-size: 1rem; }
 }
 
 .hero__word--l {
-  margin-right: -3.4vw;
+  margin-right: -0.6vw;
 }
 
 .hero__word--r {
-  margin-left: -3.4vw;
+  margin-left: -0.6vw;
 }
 
 .hero__orbit {
