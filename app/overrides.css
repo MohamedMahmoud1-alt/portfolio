@@ -262,3 +262,61 @@
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Scroll-linked glow and title rise
+------------------------------------------------------------------- */
+
+/* ScrollMotion writes --p (0 to 1) on each section as it crosses the viewport.
+   Everything below is a function of that number, so it tracks the scroll
+   instead of firing once: scroll back up and it runs backwards. */
+.section,
+.finale {
+  isolation: isolate;
+}
+
+.section > .wrap,
+.finale > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.section::before,
+.finale::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2%;
+  width: min(1200px, 130vw);
+  height: min(720px, 85vh);
+  transform: translate(-50%, 0) scale(calc(0.82 + var(--p, 0) * 0.3));
+  background: radial-gradient(
+    closest-side,
+    rgb(255 90 26 / 0.15),
+    rgb(255 90 26 / 0.05) 46%,
+    transparent 72%
+  );
+  opacity: calc(var(--p, 0) * 0.9);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+/* The title settles up into place as the section arrives, and follows the
+   scroll back down. 16px, transform only. */
+.section__title {
+  transform: translateY(calc((1 - var(--p, 1)) * 16px));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section::before,
+  .finale::before {
+    transform: translate(-50%, 0);
+    opacity: 0.5;
+  }
+
+  .section__title {
+    transform: none;
+  }
+}
