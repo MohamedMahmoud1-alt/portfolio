@@ -17,27 +17,29 @@ const rowTwo = [
   "SQL Server",
 ];
 
-function Row({ words, variant }: { words: string[]; variant: "solid" | "mixed" }) {
+/* The band carries two colours and nothing else: the action orange on the top
+   row, the teal on the bottom row, every second word outlined so the band has
+   rhythm instead of a solid wall of type. The dots take the row's colour. */
+function Row({ words, tone }: { words: string[]; tone: "signal" | "teal" }) {
   const sequence = [...words, ...words, ...words, ...words];
 
   return (
-    <div className={`marquee__row${variant === "mixed" ? " marquee__row--rev" : ""}`}>
+    <div className={`marquee__row${tone === "teal" ? " marquee__row--rev" : ""}`}>
       {sequence.map((word, index) => {
-        const style =
-          variant === "mixed"
-            ? index % 3 === 1
-              ? "marquee__word marquee__word--outline"
-              : index % 5 === 2
-                ? "marquee__word marquee__word--teal"
-                : "marquee__word"
-            : index % 4 === 2
-              ? "marquee__word marquee__word--outline"
-              : "marquee__word";
+        const outline = index % 2 === 1;
+        const wordClass = outline
+          ? "marquee__word marquee__word--outline"
+          : tone === "teal"
+            ? "marquee__word marquee__word--teal"
+            : "marquee__word marquee__word--signal";
 
         return (
-          <span key={`${word}-${index}`} className={style}>
+          <span key={`${word}-${index}`} className={wordClass}>
             {word}
-            <span className="marquee__dot" aria-hidden="true" />
+            <span
+              className={`marquee__dot${tone === "teal" ? " marquee__dot--teal" : ""}`}
+              aria-hidden="true"
+            />
           </span>
         );
       })}
@@ -48,8 +50,8 @@ function Row({ words, variant }: { words: string[]; variant: "solid" | "mixed" }
 export function Marquee() {
   return (
     <section className="marquee" aria-label="What I work with">
-      <Row words={rowOne} variant="solid" />
-      <Row words={rowTwo} variant="mixed" />
+      <Row words={rowOne} tone="signal" />
+      <Row words={rowTwo} tone="teal" />
     </section>
   );
 }
