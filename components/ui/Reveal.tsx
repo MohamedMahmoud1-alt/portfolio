@@ -27,8 +27,11 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
       return;
     }
 
+    let answered = false;
+
     const observer = new IntersectionObserver(
       (entries) => {
+        answered = true;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setShown(true);
@@ -44,7 +47,12 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
     /* If the observer never fires, the content must not stay invisible: a
        reveal is decoration, and losing it should cost the animation, not the
        section. */
-    const safety = window.setTimeout(() => setShown(true), 2600);
+    /* Only if the observer never answered at all: that means it is broken in
+       this browser, so the content must show anyway. If it did answer, the
+       reveal keeps its own timing. */
+    const safety = window.setTimeout(() => {
+      if (!answered) setShown(true);
+    }, 2600);
 
     return () => {
       observer.disconnect();
