@@ -2012,8 +2012,8 @@ body { font-size: 1rem; }
   }
 }
 
-/* The projects head sits in a two-column row, so the phrase has to fit one
-   line at the column's width rather than wrap. */
-.projects__head h2 {
-  font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+/* The work head sits in a two-column row, so the phrase has to fit one line
+   at the column's width rather than wrap. */
+#work .section__title {
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
 }
