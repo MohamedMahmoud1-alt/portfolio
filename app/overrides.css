@@ -1,0 +1,163 @@
+/* ------------------------------------------------------------------
+   Phone overrides, written in the syntax every WebKit understands
+------------------------------------------------------------------- */
+
+/* Some iOS WebKit versions ignore the `(width <= 768px)` range syntax used in
+   globals.css, which is exactly the engine an in-app browser runs. Everything
+   below is restated with `max-width` so the phone layout applies there too. */
+
+.finale__letters {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  font-size: clamp(3.2rem, 14vw, 7rem);
+}
+
+/* The vertical stack is a wide-screen composition only. It used to be the
+   default, so any width that missed a breakpoint got one letter per line. */
+@media (min-width: 901px) {
+  .finale__letters {
+    flex-direction: column;
+    font-size: clamp(4.4rem, 12vw, 11rem);
+  }
+}
+
+@media (max-width: 900px) {
+  /* The dead band above the word: the section carried a 12vh pad on top of the
+     journey's own space. */
+  .finale {
+    padding-block: clamp(34px, 6vh, 64px);
+  }
+
+  .finale__inner {
+    gap: 20px;
+  }
+
+  .finale__letters {
+    font-size: clamp(3.2rem, 15vw, 7rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    padding-top: calc(var(--nav-h) + 18px);
+    padding-bottom: 24px;
+  }
+
+  .hero__status {
+    align-self: flex-start;
+    text-align: left;
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .hero__stage {
+    display: block;
+    min-height: 0;
+    margin-block: 10px 0;
+  }
+
+  .hero__stage .hero__name {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0;
+    font-size: clamp(2.4rem, 12.6vw, 3.9rem);
+    line-height: 0.95;
+    white-space: nowrap;
+  }
+
+  .hero__figure {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    height: min(42svh, 340px);
+    aspect-ratio: auto;
+    margin: 8px 0 0;
+  }
+
+  .hero__figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 0%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero__orbit {
+    width: min(76vw, 380px);
+    top: 52%;
+    left: auto;
+    right: auto;
+  }
+
+  .hero__foot {
+    margin-top: 12px;
+    gap: 16px;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .entry__bullets {
+    grid-column: 1;
+    margin-top: 4px;
+  }
+
+  .entry__year {
+    display: none;
+  }
+
+  .cert {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    row-gap: 3px;
+    align-items: start;
+    padding-block: 1.1em;
+  }
+
+  .cert__num {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cert__title,
+  .cert__issuer,
+  .cert__date {
+    grid-column: 2;
+  }
+
+  .workrow {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    row-gap: 4px;
+    align-items: baseline;
+    padding-block: 1.15em;
+  }
+
+  .workrow .num {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .workrow__title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .workrow__cat {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    font-size: 0.78rem;
+  }
+
+  .workrow__go {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
