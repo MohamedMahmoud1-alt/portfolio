@@ -1604,7 +1604,7 @@ html[data-theme="dark"] {
 
 /* ---- type scale ---- */
 .hero__name {
-  font-size: clamp(2.9rem, 7vw, 6.3rem);
+  font-size: clamp(3.2rem, 10.31vw, 9.28rem);
   line-height: 1;
   letter-spacing: var(--track-hero);
   font-weight: 600;
@@ -1737,11 +1737,11 @@ body { font-size: 1rem; }
 }
 
 .hero__word--l {
-  margin-right: -1.4vw;
+  margin-right: -3.4vw;
 }
 
 .hero__word--r {
-  margin-left: -1.4vw;
+  margin-left: -3.4vw;
 }
 
 .hero__orbit {
@@ -1762,16 +1762,16 @@ body { font-size: 1rem; }
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: min(34vw, 490px);
-  aspect-ratio: 1 / 1;
+  width: min(34vw, 500px);
+  aspect-ratio: 4 / 5;
   margin: 0;
   z-index: 2;
   pointer-events: none;
 }
 
 .hero__figure {
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0) 99%);
-  mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0) 99%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 99%);
+  mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 99%);
 }
 
 .hero__figure img {
@@ -1780,19 +1780,10 @@ body { font-size: 1rem; }
   object-fit: cover;
   object-position: 50% 16%;
   display: block;
-  filter: saturate(0.94) brightness(0.98);
+  object-position: 50% 6%;
 }
 
-/* The studio backdrop is near-white; toning it towards the surface stops the
-   photo reading as a pasted rectangle, in both themes. */
-.hero__figure::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--photo-tone);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
+
 
 .hero__foot {
   display: flex;
@@ -2019,4 +2010,10 @@ body { font-size: 1rem; }
   .finale__inner {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The projects head sits in a two-column row, so the phrase has to fit one
+   line at the column's width rather than wrap. */
+.projects__head h2 {
+  font-size: clamp(2.3rem, 5.4vw, 4.6rem);
 }
