@@ -49,12 +49,22 @@
     padding-bottom: 24px;
   }
 
+  /* The line carries the location, and at 8.64px on one line it lost "EGYPT"
+     off the right edge at 320. The reference sets this at 12px and lets it
+     wrap to two lines, so it does the same here. */
   .hero__status {
     align-self: flex-start;
+    align-items: flex-start;
     text-align: left;
-    font-size: 0.54rem;
+    font-size: 0.72rem;
+    line-height: 1.4;
     letter-spacing: 0.08em;
-    white-space: nowrap;
+    white-space: normal;
+    max-width: 100%;
+  }
+
+  .hero__status::before {
+    margin-top: 0.45em;
   }
 
   .hero__stage {
