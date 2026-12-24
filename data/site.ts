@@ -50,7 +50,7 @@ export const site = {
     { k: "Location", v: "Ismailia, Egypt" },
     {
       k: "Studying",
-      v: `B.Eng. Artificial Intelligence, New Ismailia National University (Nov 2023 – Jul 2028) · ${YEAR_OF_STUDY}`,
+      v: `B.Eng. — Electrical and Electronics Engineering (Artificial Intelligence), New Ismailia National University (Nov 2023 – Jul 2028) · ${YEAR_OF_STUDY}`,
     },
     { k: "GPA", v: "3.2 / 4.0" },
     { k: "Languages", v: "Arabic (native) · English (professional)" },
