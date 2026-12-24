@@ -1663,9 +1663,11 @@ html[data-theme="dark"] {
 
 /* ---- type scale ---- */
 .hero__name {
-  /* reference .band__row: clamp(4rem, 12vw, 13.5rem). Its 320px rendering
-     measures 48px, so the floor here is 3rem rather than 4rem. */
-  font-size: clamp(3rem, 12vw, 13.5rem);
+  /* The reference's .band__row is clamp(4rem, 12vw, 13.5rem) and it holds one
+     word. Our name is two words laid around the portrait, so 12vw runs
+     "Mohamed" 665px wide into a portrait that starts at 415 and hides its last
+     letters. Held at the previous value until the composition is rethought. */
+  font-size: clamp(3rem, 8.2vw, 7.4rem);
   line-height: 1;
   letter-spacing: var(--track-hero);
   font-weight: 600;
