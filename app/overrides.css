@@ -390,4 +390,10 @@ html.js .reveal {
   .contact__row > span:first-child {
     flex: none;
   }
+
+  /* One step down so the address fits on a single line rather than breaking
+     inside the domain, which is what wrapping alone produced. */
+  .contact__row > span:last-child {
+    font-size: 0.78rem;
+  }
 }
