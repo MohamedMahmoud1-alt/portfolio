@@ -6,6 +6,29 @@ import { socials } from "@/data/socials";
 import { Reveal } from "@/components/ui/Reveal";
 import { MailIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
 
+
+/** Splits an address so the browser can only break it where a person would:
+    after the local part, then before the top-level domain. Without this the
+    row broke mid-word at "gmai|l.com" on a phone. */
+function EmailText({ value }: { value: string }) {
+  const [local, domain = ""] = value.split("@");
+  const dot = domain.lastIndexOf(".");
+  const host = dot > 0 ? domain.slice(0, dot) : domain;
+  const tld = dot > 0 ? domain.slice(dot) : "";
+  return (
+    <>
+      {local}
+      <wbr />@{host}
+      {tld && (
+        <>
+          <wbr />
+          {tld}
+        </>
+      )}
+    </>
+  );
+}
+
 export function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -38,7 +61,7 @@ export function Contact() {
                 <a className="contact__row" href={`mailto:${site.email}`}>
                   <span>Email</span>
                   <span>
-                    {site.email} <MailIcon />
+                    <EmailText value={site.email} /> <MailIcon />
                   </span>
                 </a>
                 <a className="contact__row" href={`tel:${site.phone.replace(/\s/g, "")}`}>
