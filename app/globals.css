@@ -14,7 +14,7 @@
   --ink: #0b0b0c;
   --ink-2: rgba(11, 11, 12, 0.74);
   --ink-3: rgba(11, 11, 12, 0.62);
-  --ink-4: rgba(11, 11, 12, 0.44);
+  --ink-4: rgba(11, 11, 12, 0.58);
   --hair: rgba(11, 11, 12, 0.12);
   --hair-2: rgba(11, 11, 12, 0.2);
   --plate: #fbfaf8f7;
@@ -52,7 +52,7 @@ html[data-theme="dark"] {
   --ink: #f2f1ee;
   --ink-2: rgba(242, 241, 238, 0.7);
   --ink-3: rgba(242, 241, 238, 0.54);
-  --ink-4: rgba(242, 241, 238, 0.34);
+  --ink-4: rgba(242, 241, 238, 0.49);
   --hair: rgba(242, 241, 238, 0.1);
   --hair-2: rgba(242, 241, 238, 0.17);
   --plate: #111113f7;
@@ -180,7 +180,8 @@ img {
 }
 
 .section__title {
-  font-size: clamp(2.5rem, 6.4vw, 6.2rem);
+  /* reference .title--large */
+  font-size: clamp(3.2rem, 8.2vw, 8.6rem);
   font-weight: 500;
   letter-spacing: var(--track-title);
   line-height: 0.98;
@@ -284,7 +285,7 @@ img {
 
 .btn--primary:hover {
   background: var(--signal);
-  color: #fff;
+  color: #0b0b0c;
   transform: translateY(-2px);
 }
 
@@ -1662,7 +1663,9 @@ html[data-theme="dark"] {
 
 /* ---- type scale ---- */
 .hero__name {
-  font-size: clamp(3rem, 8.2vw, 7.4rem);
+  /* reference .band__row: clamp(4rem, 12vw, 13.5rem). Its 320px rendering
+     measures 48px, so the floor here is 3rem rather than 4rem. */
+  font-size: clamp(3rem, 12vw, 13.5rem);
   line-height: 1;
   letter-spacing: var(--track-hero);
   font-weight: 600;
@@ -1670,7 +1673,8 @@ html[data-theme="dark"] {
 
 .section__title,
 .projects__head h2 {
-  font-size: clamp(2.6rem, 7.29vw, 6.56rem);
+  /* reference .title--large */
+  font-size: clamp(3.2rem, 8.2vw, 8.6rem);
   line-height: 0.98;
   letter-spacing: var(--track-title);
   font-weight: 600;
@@ -1878,14 +1882,17 @@ body { font-size: 1rem; }
   margin: 0;
 }
 
+/* Dark ink on the accent, not white: white measures 3.12:1 on
+   rgb(255 90 26) and no alpha of white reaches 4.5:1, while ink measures
+   6.30:1. The reference does the same thing on its own accent. */
 .btn--accent {
   background: var(--signal);
-  color: #fff;
+  color: #0b0b0c;
 }
 
 .btn--accent .btn__arrow {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background: rgba(11, 11, 12, 0.14);
+  color: #0b0b0c;
 }
 
 .hero__grid {
