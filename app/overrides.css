@@ -358,3 +358,36 @@ html:not(.js) .reveal {
 html.js .reveal {
   animation: reveal-safely 1ms linear 4s forwards;
 }
+
+/* The contact rows are pills on a phone, and the email address is longer than
+   the pill at 320: it ran flush to the edge and pushed the envelope icon out
+   of the rounded box. Let the value shrink and wrap, and keep the icon its own
+   size so it stays inside the border. */
+@media (max-width: 768px) {
+  .contact__row {
+    gap: 0.6em;
+    align-items: center;
+  }
+
+  .contact__row > span:last-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: right;
+    line-height: 1.3;
+  }
+
+  .contact__row > span:last-child svg,
+  .contact__row > span:last-child svg * {
+    flex: none;
+  }
+
+  .contact__row > span:first-child {
+    flex: none;
+  }
+}
